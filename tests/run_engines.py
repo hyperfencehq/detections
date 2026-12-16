@@ -48,6 +48,13 @@ K = "http://localhost:8080"
 
 
 def kq(csl, mgmt=False):
+    try:
+        return _kq(csl, mgmt)
+    except RuntimeError as err:
+        raise RuntimeError(f"{err} [command: {csl[:120]}]") from None
+
+
+def _kq(csl, mgmt=False):
     out = json.loads(http(f"{K}/v1/rest/{'mgmt' if mgmt else 'query'}", json.dumps({"db": "NetDefaultDB", "csl": csl}).encode(),
                           {"Content-Type": "application/json"}))
     return out["Tables"][0]["Rows"]
@@ -61,7 +68,7 @@ def kusto_case(spec, events, n):
     rows = []
     for e in events:
         vals = [json.dumps("" if e.get(f) is None else str(e.get(f))) for f in spec["fields"]]
-        rows.append("(" + ", ".join(vals + [f"datetime({e['timestamp']})"]) + ")")
+        rows.append(", ".join(vals + [f"datetime({e['timestamp']})"]))  # datatable values are one flat list
     if rows:
         schema = ", ".join(c + ":string" for c in cols) + ", TimeGenerated:datetime"
         kq(f".set-or-append {t} <| datatable({schema}) [{', '.join(rows)}]", mgmt=True)
