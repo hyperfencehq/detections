@@ -1,12 +1,14 @@
 name: tests
 # Every change: rules must parse as Sigma, every synthetic test case must behave (suspicious alerts, normal does not),
-# and every KQL query must fit Microsoft's documented table schemas. Runs on GitHub's machines, free for public repos.
+# every KQL query must fit Microsoft's documented table schemas, and the published KQL and SPL must behave the same way
+# when they run in real engines (Microsoft's Kusto emulator and Splunk Enterprise in a container).
+# Runs on GitHub-hosted machines, free for public repos. License terms for both engines accepted by the owner, 15 Dec 2026.
 on:
   push:
   pull_request:
   workflow_dispatch:
   schedule:
-    - cron: "17 11 * * 1"   # weekly, so a change in the tools is caught even when the rules do not change
+    - cron: "17 11 * * 1"   # weekly, so a change in the tools or engines is caught even when the rules do not change
 permissions:
   contents: read
 jobs:
@@ -25,3 +27,48 @@ jobs:
         run: python tests/run_sigma_fixtures.py .
       - name: KQL fits Microsoft's documented table schemas
         run: python tests/kqlcheck.py tests/kql-schemas.json artex/*.kql
+  kusto:
+    runs-on: ubuntu-24.04
+    services:
+      kusto:
+        image: mcr.microsoft.com/azuredataexplorer/kustainer-linux:latest
+        env:
+          ACCEPT_EULA: "Y"
+        ports:
+          - 8080:8080
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Published KQL in Microsoft's Kusto emulator
+        run: python tests/run_engines.py kusto .
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-kusto
+          path: tests/results/
+  splunk:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Start Splunk Enterprise (test container, throwaway password)
+        run: |
+          echo "SPLUNK_PASSWORD=$(openssl rand -hex 16)Aa1!" >> "$GITHUB_ENV"
+          echo "SPLUNK_HEC_TOKEN=$(cat /proc/sys/kernel/random/uuid)" >> "$GITHUB_ENV"
+      - run: |
+          docker run -d --name splunk -p 8000:8000 -p 8088:8088 -p 8089:8089 \
+            -e SPLUNK_START_ARGS=--accept-license -e SPLUNK_GENERAL_TERMS=--accept-sgt-current-at-splunk-com \
+            -e SPLUNK_PASSWORD -e SPLUNK_HEC_TOKEN splunk/splunk:latest
+      - name: Published SPL in Splunk
+        run: python tests/run_engines.py splunk .
+      - if: failure()
+        run: docker logs splunk 2>&1 | tail -40
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-splunk
+          path: tests/results/

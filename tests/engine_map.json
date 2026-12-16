@@ -1,0 +1,13 @@
+{"_what": "Which published query runs in which real engine for each test item in artex/fixtures/fixtures.v1.json. Field names map test-event fields to the engine's column names. Items with no published SPL or KQL are tested in Sigma only (run_sigma_fixtures.py).",
+ "N1 Password Spray Activity (SigmaHQ 28ecba0a)": {
+   "kql": {"file": "artex/password_spray_activity.kql", "table": "AADUserRiskEvents", "fields": {"riskEventType": "RiskEventType", "userPrincipalName": "UserPrincipalName", "ipAddress": "IpAddress"}},
+   "spl": {"file": "artex/password_spray_activity.spl"}},
+ "N2 web": {
+   "spl": {"file": "artex/artex_default_user_agent_in_web_server_logs.spl"}},
+ "N2 sign-in": {
+   "kql": {"file": "artex/artex_default_user_agent_in_entra_id_sign_ins.kql", "table": "SigninLogs", "fields": {"UserAgent": "UserAgent"}},
+   "spl": {"file": "artex/artex_default_user_agent_in_entra_id_sign_ins.spl"}},
+ "N3 many accounts failing": {
+   "kql": {"file": "artex/many_accounts_failing_sign_in_from_one_source.kql", "table": "SigninLogs", "fields": {"AADTenantId": "AADTenantId", "AppId": "AppId", "IPAddress": "IPAddress", "UserPrincipalName": "UserPrincipalName", "ResultType": "ResultType"}},
+   "spl": {"file": "artex/many_accounts_failing_sign_in_from_one_source.spl"}}
+}
