@@ -1,0 +1,8 @@
+```
+Roles Activation Doesn't Require MFA
+SigmaHQ rule 94a66f46-5b64-46ce-80b2-75dcbe627cc0 by Mark Morowczynski '@markmorow', Gloria Lee, '@gleeiamglo'
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/privileged_identity_management/azure_pim_role_no_mfa_required.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Investigate if user is performing MFA at sign-in.
+```
+riskEventType="noMfaOnRoleActivationAlertIncident"

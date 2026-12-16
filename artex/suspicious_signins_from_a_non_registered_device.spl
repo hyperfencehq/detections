@@ -1,0 +1,8 @@
+```
+Suspicious SignIns From A Non Registered Device
+SigmaHQ rule 572b12d4-9062-11ed-a1eb-0242ac120002 by Harjot Singh, '@cyb3rjy0t'
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/signin_logs/azure_ad_risky_sign_ins_with_singlefactorauth_from_unknown_devices.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Unknown
+```
+Status="Success" AuthenticationRequirement="singleFactorAuthentication" RiskState="atRisk" DeviceDetail.trusttype="" OR NOT DeviceDetail.trusttype=*

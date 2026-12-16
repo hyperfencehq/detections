@@ -1,0 +1,7 @@
+// Suspicious Browser Activity
+// SigmaHQ rule 944f6adb-7a99-4c69-80c1-b712579e93e6 by Mark Morowczynski '@markmorow', Gloria Lee, '@gleeiamglo'
+// Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/identity_protection/azure_identity_protection_suspicious_browser.yml
+// License: Detection Rule License (DRL) 1.1
+// False positives noted upstream: We recommend investigating the sessions flagged by this detection in the context of other sign-ins from the user.
+AADUserRiskEvents
+| where RiskEventType =~ "suspiciousBrowser"

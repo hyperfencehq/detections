@@ -1,0 +1,8 @@
+```
+Logon from a Risky IP Address
+SigmaHQ rule c191e2fa-f9d6-4ccf-82af-4f2aba08359f by Austin Songer @austinsonger
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/m365/threat_management/microsoft365_logon_from_risky_ip_address.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Unknown
+```
+eventSource="SecurityComplianceCenter" eventName="Log on from a risky IP address" status="success"

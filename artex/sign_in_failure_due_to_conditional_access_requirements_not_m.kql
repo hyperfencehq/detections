@@ -1,0 +1,9 @@
+// Sign-in Failure Due to Conditional Access Requirements Not Met
+// SigmaHQ rule b4a6d707-9430-4f5f-af68-0337f52d5c42 by Yochana Henderson, '@Yochana-H'
+// Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/signin_logs/azure_conditional_access_failure.yml
+// License: Detection Rule License (DRL) 1.1
+// False positives noted upstream: Service Account misconfigured; Misconfigured Systems; Vulnerability Scanners
+// Adapted by Hyperfence: ResultType is compared as text ("53003"), because it is a string column in SigninLogs; the upstream condition ResultDescription "Blocked by Conditional Access" is removed, so the rule matches on ResultType alone.
+// Overlap: this query is the same as user_access_blocked_by_azure_conditional_access.kql (both match ResultType 53003). Enable one of the two, or each match alerts twice.
+SigninLogs
+| where ResultType == "53003"

@@ -1,0 +1,8 @@
+```
+Device Registration or Join Without MFA
+SigmaHQ rule 5afa454e-030c-4ab4-9253-a90aa7fcc581 by Michael Epping, '@mepples21'
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/signin_logs/azure_ad_device_registration_or_join_without_mfa.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Unknown
+```
+ResourceDisplayName="Device Registration Service" conditionalAccessStatus="success" NOT AuthenticationRequirement="multiFactorAuthentication"

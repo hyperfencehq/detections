@@ -1,0 +1,10 @@
+// Many Accounts Failing Sign-In From One Source
+// Hyperfence rule 2b013085-ea19-425f-8f2e-29c9e661585f by Hyperfence
+// Source: https://hyperfence.com/downloads/artex-detections/hf_artex_many_accounts_failing.yml
+// License: Detection Rule License (DRL) 1.1
+// False positives: a shared address (proxy, NAT, VPN) in front of many users who mistype passwords at the same time. Starting values: 10 accounts in 10 minutes; tune them. A spray spread across many addresses will not trigger this rule.
+// Written by hand from the Sigma correlation, the same logic as the SPL: pySigma's Kusto backend does not convert correlation rules.
+SigninLogs
+| where ResultType in ("50126", "50053")
+| summarize value_count = dcount(UserPrincipalName) by bin(TimeGenerated, 10m), AADTenantId, AppId, IPAddress
+| where value_count >= 10

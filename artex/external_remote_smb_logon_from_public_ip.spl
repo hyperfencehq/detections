@@ -1,0 +1,8 @@
+```
+External Remote SMB Logon from Public IP
+SigmaHQ rule 78d5cab4-557e-454f-9fb9-a222bd0d5edc by Micah Babinski (@micahbabinski), Zach Mathis (@yamatosecurity)
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/windows/builtin/security/account_management/win_security_successful_external_remote_smb_login.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Legitimate or intentional inbound connections from public IP addresses on the SMB port.
+```
+source="WinEventLog:Security" EventCode=4624 LogonType=3 NOT (IpAddress="::1/128" OR IpAddress="10.0.0.0/8" OR IpAddress="127.0.0.0/8" OR IpAddress="172.16.0.0/12" OR IpAddress="192.168.0.0/16" OR IpAddress="169.254.0.0/16" OR IpAddress="fc00::/7" OR IpAddress="fe80::/10" OR NOT IpAddress=* OR IpAddress IN ("-", ""))

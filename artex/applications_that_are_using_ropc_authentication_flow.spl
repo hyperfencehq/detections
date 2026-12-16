@@ -1,0 +1,8 @@
+```
+Applications That Are Using ROPC Authentication Flow
+SigmaHQ rule 55695bc0-c8cf-461f-a379-2535f563c854 by Mark Morowczynski '@markmorow', Bailey Bercik '@baileybercik'
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/signin_logs/azure_app_ropc_authentication.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Applications that are being used as part of automated testing or a legacy application that cannot use any other modern authentication flow
+```
+properties.message="ROPC"

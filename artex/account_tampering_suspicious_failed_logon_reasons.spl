@@ -1,0 +1,8 @@
+```
+Account Tampering - Suspicious Failed Logon Reasons
+SigmaHQ rule 9eb99343-d336-4020-a3cd-67f3819e68ee by Florian Roth (Nextron Systems)
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/windows/builtin/security/win_security_susp_failed_logon_reasons.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: User using a disabled account
+```
+source="WinEventLog:Security" EventCode IN (4625, 4776) Status IN ("0xC0000072", "0xC000006F", "0xC0000070", "0xC0000413", "0xC000018C", "0xC000015B") OR SubStatus IN ("0xC0000072", "0xC000006F", "0xC0000070", "0xC0000413", "0xC000018C", "0xC000015B") NOT SubjectUserSid="S-1-0-0"

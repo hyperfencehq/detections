@@ -1,0 +1,8 @@
+```
+HackTool - WinPwn Execution - ScriptBlock
+SigmaHQ rule 851fd622-b675-4d26-b803-14bc7baa517a by Swachchhanda Shrawan Poudel
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/windows/powershell/powershell_script/posh_ps_hktl_winpwn.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: As the script block is a blob of text. False positive may occur with scripts that contain the keyword as a reference or simply use it for detection.
+```
+ScriptBlockText IN ("*Offline_Winpwn*", "*WinPwn *", "*WinPwn.exe*", "*WinPwn.ps1*")

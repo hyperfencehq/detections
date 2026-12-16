@@ -1,0 +1,8 @@
+```
+HackTool - KrbRelayUp Execution
+SigmaHQ rule 12827a56-61a4-476a-a9cb-f3068f191073 by Florian Roth (Nextron Systems)
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/windows/process_creation/proc_creation_win_hktl_krbrelayup.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Unlikely
+```
+Image="*\\KrbRelayUp.exe" OR OriginalFileName="KrbRelayUp.exe" OR (CommandLine="* relay *" CommandLine="* -Domain *" CommandLine="* -ComputerName *") OR (CommandLine="* krbscm *" CommandLine="* -sc *") OR (CommandLine="* spawn *" CommandLine="* -d *" CommandLine="* -cn *" CommandLine="* -cp *")

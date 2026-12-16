@@ -1,0 +1,8 @@
+// Potential MFA Bypass Using Legacy Client Authentication
+// SigmaHQ rule 53bb4f7f-48a8-4475-ac30-5a82ddfdf6fc by Harjot Singh, '@cyb3rjy0t'
+// Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/signin_logs/azure_ad_suspicious_signin_bypassing_mfa.yml
+// License: Detection Rule License (DRL) 1.1
+// False positives noted upstream: Known Legacy Accounts
+// Adapted by Hyperfence: a successful sign-in is matched as ResultType "0" instead of Status "Success".
+SigninLogs
+| where ResultType == "0" and (UserAgent contains "BAV2ROPC" or UserAgent contains "CBAinPROD" or UserAgent contains "CBAinTAR")

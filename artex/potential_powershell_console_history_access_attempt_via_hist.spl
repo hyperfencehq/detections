@@ -1,0 +1,8 @@
+```
+Potential PowerShell Console History Access Attempt via History File
+SigmaHQ rule f4ff7323-b5fc-4323-8b52-6b9408e15788 by Luc Génaux
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/windows/process_creation/proc_creation_win_powershell_console_history_file_access.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Legitimate access of the console history file is possible
+```
+CommandLine IN ("*ConsoleHost_history.txt*", "*(Get-PSReadLineOption).HistorySavePath*")

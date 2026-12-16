@@ -1,0 +1,8 @@
+```
+Microsoft 365 - User Restricted from Sending Email
+SigmaHQ rule ff246f56-7f24-402a-baca-b86540e3925c by austinsonger
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/m365/threat_management/microsoft365_user_restricted_from_sending_email.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Unknown
+```
+eventSource="SecurityComplianceCenter" eventName="User restricted from sending email" status="success"

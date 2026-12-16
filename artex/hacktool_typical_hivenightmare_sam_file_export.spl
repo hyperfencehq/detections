@@ -1,0 +1,8 @@
+```
+HackTool - Typical HiveNightmare SAM File Export
+SigmaHQ rule 6ea858a8-ba71-4a12-b2cc-5d83312404c7 by Florian Roth (Nextron Systems)
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/windows/file/file_event/file_event_win_hktl_hivenightmare_file_exports.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Files that accidentally contain these strings
+```
+TargetFilename IN ("*\\hive_sam_*", "*\\SAM-2021-*", "*\\SAM-2022-*", "*\\SAM-2023-*", "*\\SAM-haxx*", "*\\Sam.save*") OR TargetFilename="C:\\windows\\temp\\sam"

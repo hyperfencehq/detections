@@ -1,0 +1,8 @@
+```
+Suspicious Kerberos Ticket Request via CLI
+SigmaHQ rule caa9a802-8bd8-4b9e-a5cd-4d6221670219 by Swachchhanda Shrawan Poudel (Nextron Systems)
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/windows/process_creation/proc_creation_win_powershell_kerberos_kerberos_ticket_request_via_cli.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Legitimate command line usage by administrators or security tools
+```
+Image IN ("*\\powershell.exe", "*\\pwsh.exe") OR OriginalFileName IN ("powershell.exe", "pwsh.dll") CommandLine="*System.IdentityModel.Tokens.KerberosRequestorSecurityToken*"

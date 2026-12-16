@@ -1,0 +1,9 @@
+// User Access Blocked by Azure Conditional Access
+// SigmaHQ rule 9a60e676-26ac-44c3-814b-0c2a8b977adf by AlertIQ
+// Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/signin_logs/azure_user_login_blocked_by_conditional_access.yml
+// License: Detection Rule License (DRL) 1.1
+// False positives noted upstream: Unknown
+// Adapted by Hyperfence: ResultType is compared as text ("53003"), because it is a string column in SigninLogs.
+// Overlap: this query is the same as sign_in_failure_due_to_conditional_access_requirements_not_m.kql (both match ResultType 53003). Enable one of the two, or each match alerts twice.
+SigninLogs
+| where ResultType == "53003"

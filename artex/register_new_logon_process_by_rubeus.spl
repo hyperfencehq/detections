@@ -1,0 +1,8 @@
+```
+Register new Logon Process by Rubeus
+SigmaHQ rule 12e6d621-194f-4f59-90cc-1959e21e69f7 by Roberto Rodriguez (source), Ilyas Ochkov (rule), oscd.community
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/windows/builtin/security/win_security_register_new_logon_process_by_rubeus.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Unknown
+```
+source="WinEventLog:Security" EventCode=4611 LogonProcessName="User32LogonProcesss"

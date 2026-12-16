@@ -1,0 +1,7 @@
+// PIM Approvals And Deny Elevation
+// SigmaHQ rule 039a7469-0296-4450-84c0-f6966b16dc6d by Mark Morowczynski '@markmorow', Yochana Henderson, '@Yochana-H'
+// Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/audit_logs/azure_pim_activation_approve_deny.yml
+// License: Detection Rule License (DRL) 1.1
+// False positives noted upstream: Actual admin using PIM.
+AuditLogs
+| where OperationName =~ "Request Approved/Denied"

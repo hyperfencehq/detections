@@ -1,0 +1,8 @@
+```
+Kerberoasting Activity - Initial Query
+SigmaHQ rule d04ae2b8-ad54-4de0-bd87-4bc1da66aa59 by @kostastsale
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/windows/builtin/security/win_security_kerberoasting_activity.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Legacy applications.
+```
+source="WinEventLog:Security" EventCode=4769 Status="0x0" TicketEncryptionType="0x17" NOT (ServiceName IN ("*krbtgt", "*$") OR TargetUserName="*$@*")

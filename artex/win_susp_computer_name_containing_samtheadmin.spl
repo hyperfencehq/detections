@@ -1,0 +1,8 @@
+```
+Win Susp Computer Name Containing Samtheadmin
+SigmaHQ rule 39698b3f-da92-4bc6-bfb5-645a98386e45 by elhoim
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/windows/builtin/security/win_security_susp_computer_name.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Unknown
+```
+source="WinEventLog:Security" (SamAccountName="SAMTHEADMIN-*" SamAccountName="*$") OR (TargetUserName="SAMTHEADMIN-*" TargetUserName="*$")

@@ -1,0 +1,8 @@
+```
+Activity From Anonymous IP Address
+SigmaHQ rule be4d9c86-d702-4030-b52e-c7859110e5e8 by Mark Morowczynski '@markmorow', Gloria Lee, '@gleeiamglo'
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/identity_protection/azure_identity_protection_anonymous_ip_activity.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: We recommend investigating the sessions flagged by this detection in the context of other sign-ins from the user.
+```
+riskEventType="riskyIPAddress"

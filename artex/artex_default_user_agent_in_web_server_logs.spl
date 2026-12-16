@@ -1,0 +1,10 @@
+```
+ARTEX Default User Agent In Web Server Logs
+Hyperfence rule b270f9ac-a421-435d-8ee0-0b3ded416bbe by Hyperfence
+Source: https://hyperfence.com/downloads/artex-detections/hf_artex_user_agent_web.yml
+License: Detection Rule License (DRL) 1.1
+False positives: authorized testing that uses ARTEX with its default user agents. Attackers change user agents: no match tells you nothing.
+Set index and sourcetype first: replace <your_web_index> and <your_web_sourcetype> with the index and sourcetype of your web server logs. Without them the search scans every event in your default indexes.
+```
+index=<your_web_index> sourcetype=<your_web_sourcetype>
+| regex cs-user-agent="(?i)^\\s*(artex-auth-pentest\\s*$|artex-auth-pentest/|artex-enrich/|norma/)"

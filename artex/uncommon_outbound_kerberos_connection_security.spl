@@ -1,0 +1,8 @@
+```
+Uncommon Outbound Kerberos Connection - Security
+SigmaHQ rule eca91c7c-9214-47b9-b4c5-cb1d7e4f2350 by Ilyas Ochkov, oscd.community
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/windows/builtin/security/win_security_susp_outbound_kerberos_connection.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Web Browsers and third party application might generate similar activity. An initial baseline is required.
+```
+source="WinEventLog:Security" EventCode=5156 DestPort=88 NOT (Application IN ("\\device\\harddiskvolume*", "C:*") Application="*\\Windows\\System32\\lsass.exe") NOT ((Application IN ("\\device\\harddiskvolume*", "C:*") Application IN ("*\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe", "*\\Program Files\\Google\\Chrome\\Application\\chrome.exe")) OR (Application IN ("\\device\\harddiskvolume*", "C:*") Application IN ("*\\Program Files (x86)\\Mozilla Firefox\\firefox.exe", "*\\Program Files\\Mozilla Firefox\\firefox.exe")) OR Application="*\\tomcat\\bin\\tomcat8.exe")

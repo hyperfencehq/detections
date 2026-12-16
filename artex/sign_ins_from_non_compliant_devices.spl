@@ -1,0 +1,8 @@
+```
+Sign-ins from Non-Compliant Devices
+SigmaHQ rule 4f77e1d7-3982-4ee0-8489-abf2d6b75284 by Michael Epping, '@mepples21'
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/signin_logs/azure_ad_sign_ins_from_noncompliant_devices.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Unknown
+```
+DeviceDetail.isCompliant="false"

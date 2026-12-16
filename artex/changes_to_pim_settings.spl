@@ -1,0 +1,8 @@
+```
+Changes To PIM Settings
+SigmaHQ rule db6c06c4-bf3b-421c-aa88-15672b88c743 by Mark Morowczynski '@markmorow', Yochana Henderson, '@Yochana-H'
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/audit_logs/azure_pim_change_settings.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Legit administrative PIM setting configuration changes
+```
+properties.message="Update role setting in PIM"

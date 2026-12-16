@@ -1,0 +1,8 @@
+```
+PIM Alert Setting Changes To Disabled
+SigmaHQ rule aeaef14c-e5bf-4690-a9c8-835caad458bd by Mark Morowczynski '@markmorow', Yochana Henderson, '@Yochana-H'
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/audit_logs/azure_pim_alerts_disabled.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Administrator disabling PIM alerts as an active choice.
+```
+properties.message="Disable PIM Alert"

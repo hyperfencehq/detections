@@ -1,0 +1,8 @@
+```
+HackTool - RemoteKrbRelay Execution
+SigmaHQ rule a7664b14-75fb-4a50-a223-cb9bc0afbacf by Nasreddine Bencherchali (Nextron Systems)
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/windows/process_creation/proc_creation_win_hktl_krbrelay_remote.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Unlikely
+```
+Image="*\\RemoteKrbRelay.exe" OR OriginalFileName="RemoteKrbRelay.exe" OR (CommandLine="* -clsid *" CommandLine="* -target *" CommandLine="* -victim *") OR (CommandLine="*-rbcd *" CommandLine IN ("*-cn *", "*--computername *")) OR (CommandLine="*-chp *" CommandLine="*-chpPass *" CommandLine="*-chpUser *") OR (CommandLine="*-addgroupmember *" CommandLine="*-group *" CommandLine="*-groupuser *") OR (CommandLine="*-smb *" CommandLine="*--smbkeyword *" CommandLine IN ("*interactive*", "*secrets*", "*service-add*"))

@@ -1,0 +1,10 @@
+```
+Account Disabled or Blocked for Sign in Attempts
+SigmaHQ rule 4afac85c-224a-4dd7-b1af-8da40e1c60bd by Yochana Henderson, '@Yochana-H'
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/signin_logs/azure_blocked_account_attempt.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Account disabled or blocked in error; Automation account has been blocked or disabled
+Adapted by Hyperfence: the upstream condition ResultDescription="Failure" is removed, so the rule matches on ResultType alone.
+Overlap: this query is the same as login_to_disabled_account.spl (both match ResultType 50057). Enable one of the two, or each match alerts twice.
+```
+ResultType=50057

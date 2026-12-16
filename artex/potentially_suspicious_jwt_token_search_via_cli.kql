@@ -1,0 +1,7 @@
+// Potentially Suspicious JWT Token Search Via CLI
+// SigmaHQ rule 6d3a3952-6530-44a3-8554-cf17c116c615 by Nasreddine Bencherchali (Nextron Systems), kagebunsher
+// Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/windows/process_creation/proc_creation_win_susp_jwt_token_search.yml
+// License: Detection Rule License (DRL) 1.1
+// False positives noted upstream: Unknown
+DeviceProcessEvents
+| where (ProcessCommandLine contains "find " or ProcessCommandLine contains "find.exe" or ProcessCommandLine contains "findstr" or ProcessCommandLine contains "select-string " or ProcessCommandLine contains "strings") and (ProcessCommandLine contains "eyJ0eXAiOi" or ProcessCommandLine contains "eyJhbGciOi" or ProcessCommandLine contains " eyJ0eX" or ProcessCommandLine contains " \"eyJ0eX\"" or ProcessCommandLine contains " 'eyJ0eX'" or ProcessCommandLine contains " eyJhbG" or ProcessCommandLine contains " \"eyJhbG\"" or ProcessCommandLine contains " 'eyJhbG'")

@@ -1,0 +1,8 @@
+```
+Sign-ins by Unknown Devices
+SigmaHQ rule 4d136857-6a1a-432a-82fc-5dd497ee5e7c by Michael Epping, '@mepples21'
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/signin_logs/azure_ad_sign_ins_from_unknown_devices.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Unknown
+```
+AuthenticationRequirement="singleFactorAuthentication" ResultType=0 NetworkLocationDetails="[]" DeviceDetail.deviceId=""

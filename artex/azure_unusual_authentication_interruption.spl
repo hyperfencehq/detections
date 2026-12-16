@@ -1,0 +1,8 @@
+```
+Azure Unusual Authentication Interruption
+SigmaHQ rule 8366030e-7216-476b-9927-271d79f13cf3 by Austin Songer @austinsonger
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/signin_logs/azure_unusual_authentication_interruption.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Unknown
+```
+(ResultType=50097 ResultDescription="Device authentication is required") OR (ResultType=50155 ResultDescription="DeviceAuthenticationFailed") OR (ResultType=50158 ResultDescription="ExternalSecurityChallenge - External security challenge was not satisfied")

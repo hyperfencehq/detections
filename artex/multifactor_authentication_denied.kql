@@ -1,0 +1,8 @@
+// Multifactor Authentication Denied
+// SigmaHQ rule e40f4962-b02b-4192-9bfe-245f7ece1f99 by AlertIQ
+// Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/signin_logs/azure_mfa_denies.yml
+// License: Detection Rule License (DRL) 1.1
+// False positives noted upstream: Users actually login but miss-click into the Deny button when MFA prompt.
+// Adapted by Hyperfence: looks for "MFA denied" in Status.additionalDetails instead of "MFA Denied" in Status.
+SigninLogs
+| where AuthenticationRequirement =~ "multiFactorAuthentication" and tostring(Status.additionalDetails) contains "MFA denied"

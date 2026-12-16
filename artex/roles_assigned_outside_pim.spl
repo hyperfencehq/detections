@@ -1,0 +1,8 @@
+```
+Roles Assigned Outside PIM
+SigmaHQ rule b1bc08d1-8224-4758-a0e6-fbcfc98c73bb by Mark Morowczynski '@markmorow', Gloria Lee, '@gleeiamglo'
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/privileged_identity_management/azure_pim_role_assigned_outside_of_pim.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Investigate where users are being assigned privileged roles outside of Privileged Identity Management and prohibit future assignments from there.
+```
+riskEventType="rolesAssignedOutsidePrivilegedIdentityManagementAlertConfiguration"

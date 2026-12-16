@@ -1,0 +1,8 @@
+```
+Application Using Device Code Authentication Flow
+SigmaHQ rule 248649b7-d64f-46f0-9fb2-a52774166fb5 by Mark Morowczynski '@markmorow', Bailey Bercik '@baileybercik'
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/signin_logs/azure_app_device_code_authentication.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Applications that are input constrained will need to use device code flow and are valid authentications.
+```
+properties.message="Device Code"

@@ -1,0 +1,8 @@
+```
+Stale Accounts In A Privileged Role
+SigmaHQ rule e402c26a-267a-45bd-9615-bd9ceda6da85 by Mark Morowczynski '@markmorow', Gloria Lee, '@gleeiamglo'
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/privileged_identity_management/azure_pim_account_stale.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Investigate if potential generic account that cannot be removed.
+```
+riskEventType="staleSignInAlertIncident"

@@ -1,0 +1,24 @@
+title: ARTEX Default User Agent In Entra ID Sign-Ins
+id: 754bf747-4dcc-48f0-8d23-cbbd381458a5
+status: test
+description: Detects sign-ins whose user agent is a default ARTEX user agent named by the FBI (artex-auth-pentest) and Microsoft (artex-enrich, norma). Attackers change user agents, so a match is a reason to gather context and no match tells you nothing.
+references:
+    - https://www.ic3.gov/PSA/2026/PSA261205
+    - https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+author: Hyperfence
+date: 2026-12-13
+modified: 2026-12-13
+tags:
+    - detection.emerging-threats
+logsource:
+    product: azure
+    service: signinlogs
+detection:
+    # Trimmed and case-insensitive: leading or trailing spaces around the value still match (fix1, 13 Dec 2026).
+    selection:
+        UserAgent|re|i: '^\s*(artex-auth-pentest\s*$|artex-auth-pentest/|artex-enrich/|norma/)'
+    condition: selection
+falsepositives:
+    - Authorized testing that uses ARTEX with its default user agents
+level: medium
+license: DRL-1.1

@@ -1,0 +1,8 @@
+```
+Azure Subscription Permission Elevation Via ActivityLogs
+SigmaHQ rule 09438caa-07b1-4870-8405-1dbafe3dad95 by Austin Songer @austinsonger
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/activity_logs/azure_subscription_permissions_elevation_via_activitylogs.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: If this was approved by System Administrator.
+```
+operationName="MICROSOFT.AUTHORIZATION/ELEVATEACCESS/ACTION"

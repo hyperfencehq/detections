@@ -1,0 +1,7 @@
+// New Country
+// SigmaHQ rule adf9f4d2-559e-4f5c-95be-c28dff0b1476 by Mark Morowczynski '@markmorow', Gloria Lee, '@gleeiamglo'
+// Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/identity_protection/azure_identity_protection_new_coutry_region.yml
+// License: Detection Rule License (DRL) 1.1
+// False positives noted upstream: We recommend investigating the sessions flagged by this detection in the context of other sign-ins from the user.
+AADUserRiskEvents
+| where RiskEventType =~ "newCountry"

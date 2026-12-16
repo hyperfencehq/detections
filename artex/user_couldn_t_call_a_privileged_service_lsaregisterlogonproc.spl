@@ -1,0 +1,8 @@
+```
+User Couldn't Call a Privileged Service 'LsaRegisterLogonProcess'
+SigmaHQ rule 6daac7fc-77d1-449a-a71a-e6b4d59a0e54 by Roberto Rodriguez (source), Ilyas Ochkov (rule), oscd.community
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/windows/builtin/security/win_security_user_couldnt_call_priv_service_lsaregisterlogonprocess.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Unknown
+```
+source="WinEventLog:Security" EventCode=4673 Service="LsaRegisterLogonProcess()" Keywords="0x8010000000000000"

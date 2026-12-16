@@ -1,0 +1,8 @@
+```
+Azure Domain Federation Settings Modified
+SigmaHQ rule 352a54e1-74ba-4929-9d47-8193d67aba1e by Austin Songer
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/audit_logs/azure_federation_modified.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Federation Settings being modified or deleted may be performed by a system administrator.; Verify whether the user identity, user agent, and/or hostname should be making changes in your environment.; Federation Settings modified from unfamiliar users should be investigated. If known behavior is causing false positives, it can be exempted from the rule.
+```
+ActivityDisplayName="Set federation settings on domain"

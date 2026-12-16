@@ -1,0 +1,7 @@
+// Users Added to Global or Device Admin Roles
+// SigmaHQ rule 11c767ae-500b-423b-bae3-b234450736ed by Michael Epping, '@mepples21'
+// Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/audit_logs/azure_ad_users_added_to_device_admin_roles.yml
+// License: Detection Rule License (DRL) 1.1
+// False positives noted upstream: Unknown
+AuditLogs
+| where Category =~ "RoleManagement" and (OperationName contains "Add" and OperationName contains "member to role") and (TargetResources contains "7698a772-787b-4ac8-901f-60d6b08affd2" or TargetResources contains "62e90394-69f5-4237-9190-012177145e10")

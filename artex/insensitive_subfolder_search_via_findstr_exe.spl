@@ -1,0 +1,8 @@
+```
+Insensitive Subfolder Search Via Findstr.EXE
+SigmaHQ rule 04936b66-3915-43ad-a8e5-809eadfd1141 by Furkan CALISKAN, @caliskanfurkan_, @oscd_initiative, Nasreddine Bencherchali (Nextron Systems)
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/windows/process_creation/proc_creation_win_findstr_subfolder_search.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Administrative or software activity
+```
+CommandLine="*findstr*" OR Image="*findstr.exe" OR OriginalFileName="FINDSTR.EXE" CommandLine="* -s *" OR CommandLine="* /s *" OR CommandLine="* –s *" OR CommandLine="* —s *" OR CommandLine="* ―s *" CommandLine="* -i *" OR CommandLine="* /i *" OR CommandLine="* –i *" OR CommandLine="* —i *" OR CommandLine="* ―i *"

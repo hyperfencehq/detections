@@ -1,0 +1,8 @@
+```
+Bitlocker Key Retrieval
+SigmaHQ rule a0413867-daf3-43dd-9245-734b3a787942 by Michael Epping, '@mepples21'
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/audit_logs/azure_ad_bitlocker_key_retrieval.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Unknown
+```
+Category="KeyManagement" OperationName="Read BitLocker key"

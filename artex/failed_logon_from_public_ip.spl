@@ -1,0 +1,8 @@
+```
+Failed Logon From Public IP
+SigmaHQ rule f88e112a-21aa-44bd-9b01-6ee2a2bbbed1 by NVISO
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/windows/builtin/security/account_management/win_security_susp_failed_logon_source.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Legitimate logon attempts over the internet; IPv4-to-IPv6 mapped IPs
+```
+source="WinEventLog:Security" EventCode=4625 NOT (IpAddress="*-*" OR IpAddress="::1/128" OR IpAddress="10.0.0.0/8" OR IpAddress="127.0.0.0/8" OR IpAddress="172.16.0.0/12" OR IpAddress="192.168.0.0/16" OR IpAddress="169.254.0.0/16" OR IpAddress="fc00::/7" OR IpAddress="fe80::/10")

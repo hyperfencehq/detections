@@ -1,0 +1,8 @@
+```
+Guest User Invited By Non Approved Inviters
+SigmaHQ rule 0b4b72e3-4c53-4d5b-b198-2c58cfef39a9 by Mark Morowczynski '@markmorow', Yochana Henderson, '@Yochana-H'
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/audit_logs/azure_guest_invite_failure.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: A non malicious user is unaware of the proper process
+```
+properties.message="Invite external user" Status="failure"

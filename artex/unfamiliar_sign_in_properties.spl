@@ -1,0 +1,8 @@
+```
+Unfamiliar Sign-In Properties
+SigmaHQ rule 128faeef-79dd-44ca-b43c-a9e236a60f49 by Mark Morowczynski '@markmorow', Gloria Lee, '@gleeiamglo'
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/identity_protection/azure_identity_protection_unfamilar_sign_in.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: User changing to a new device, location, browser, etc.
+```
+riskEventType="unfamiliarFeatures"

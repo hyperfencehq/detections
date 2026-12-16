@@ -1,0 +1,8 @@
+```
+HackTool - WinPwn Execution
+SigmaHQ rule d557dc06-62e8-4468-a8e8-7984124908ce by Swachchhanda Shrawan Poudel
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/windows/process_creation/proc_creation_win_hktl_winpwn.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Unknown
+```
+CommandLine IN ("*Offline_Winpwn*", "*WinPwn *", "*WinPwn.exe*", "*WinPwn.ps1*")

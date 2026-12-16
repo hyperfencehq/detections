@@ -1,0 +1,7 @@
+// Azure Subscription Permission Elevation Via AuditLogs
+// SigmaHQ rule ca9bf243-465e-494a-9e54-bf9fc239057d by Austin Songer @austinsonger
+// Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/audit_logs/azure_subscription_permissions_elevation_via_auditlogs.yml
+// License: Detection Rule License (DRL) 1.1
+// False positives noted upstream: If this was approved by System Administrator.
+AuditLogs
+| where Category =~ "AzureRBACRoleManagementElevateAccess" and ActivityDisplayName =~ "User has elevated their access to User Access Administrator for their Azure Resources"

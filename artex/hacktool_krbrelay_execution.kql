@@ -1,0 +1,7 @@
+// HackTool - KrbRelay Execution
+// SigmaHQ rule e96253b8-6b3b-4f90-9e59-3b24b99cf9b4 by Florian Roth (Nextron Systems)
+// Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/windows/process_creation/proc_creation_win_hktl_krbrelay.yml
+// License: Detection Rule License (DRL) 1.1
+// False positives noted upstream: Unlikely
+DeviceProcessEvents
+| where (FolderPath endswith "\\KrbRelay.exe" or ProcessVersionInfoOriginalFileName =~ "KrbRelay.exe") or (ProcessCommandLine contains " -spn " and ProcessCommandLine contains " -clsid " and ProcessCommandLine contains " -rbcd ") or (ProcessCommandLine contains "shadowcred" and ProcessCommandLine contains "clsid" and ProcessCommandLine contains "spn") or (ProcessCommandLine contains "spn " and ProcessCommandLine contains "session " and ProcessCommandLine contains "clsid ")

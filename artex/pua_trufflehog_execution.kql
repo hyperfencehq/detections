@@ -1,0 +1,7 @@
+// PUA - TruffleHog Execution
+// SigmaHQ rule 44030449-b0df-4c94-aae1-502359ab28ee by Swachchhanda Shrawan Poudel (Nextron Systems)
+// Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/windows/process_creation/proc_creation_win_pua_trufflehog.yml
+// License: Detection Rule License (DRL) 1.1
+// False positives noted upstream: Legitimate use of TruffleHog by security teams or developers.
+DeviceProcessEvents
+| where FolderPath endswith "\\trufflehog.exe" or ((ProcessCommandLine contains " docker --image " or ProcessCommandLine contains " Git " or ProcessCommandLine contains " GitHub " or ProcessCommandLine contains " Jira " or ProcessCommandLine contains " Slack " or ProcessCommandLine contains " Confluence " or ProcessCommandLine contains " SharePoint " or ProcessCommandLine contains " s3 " or ProcessCommandLine contains " gcs ") and ProcessCommandLine contains " --results=verified")

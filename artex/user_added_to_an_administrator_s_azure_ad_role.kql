@@ -1,0 +1,7 @@
+// User Added to an Administrator's Azure AD Role
+// SigmaHQ rule ebbeb024-5b1d-4e16-9c0c-917f86c708a7 by Raphaël CALVET, @MetallicHack
+// Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/audit_logs/azure_ad_user_added_to_admin_role.yml
+// License: Detection Rule License (DRL) 1.1
+// False positives noted upstream: PIM (Privileged Identity Management) generates this event each time 'eligible role' is enabled.
+AuditLogs
+| where OperationName =~ "Add member to role" and (TargetResources contains "Admins" or TargetResources contains "Administrator")

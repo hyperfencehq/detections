@@ -1,0 +1,8 @@
+```
+Automated Collection Command Prompt
+SigmaHQ rule f576a613-2392-4067-9d1a-9345fb58d8d1 by frack113
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/windows/process_creation/proc_creation_win_susp_automated_collection.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Unknown
+```
+CommandLine IN ("*.doc*", "*.docx*", "*.xls*", "*.xlsx*", "*.ppt*", "*.pptx*", "*.rtf*", "*.pdf*", "*.txt*") (CommandLine="*dir *" CommandLine="* /b *" CommandLine="* /s *") OR (OriginalFileName="FINDSTR.EXE" CommandLine IN ("* /e *", "* /si *"))

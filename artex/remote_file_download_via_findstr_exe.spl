@@ -1,0 +1,8 @@
+```
+Remote File Download Via Findstr.EXE
+SigmaHQ rule 587254ee-a24b-4335-b3cd-065c0f1f4baa by Furkan CALISKAN, @caliskanfurkan_, @oscd_initiative, Nasreddine Bencherchali (Nextron Systems)
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/windows/process_creation/proc_creation_win_findstr_download.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Unknown
+```
+CommandLine="*findstr*" OR Image="*findstr.exe" OR OriginalFileName="FINDSTR.EXE" CommandLine="* -v *" OR CommandLine="* /v *" OR CommandLine="* –v *" OR CommandLine="* —v *" OR CommandLine="* ―v *" CommandLine="* -l *" OR CommandLine="* /l *" OR CommandLine="* –l *" OR CommandLine="* —l *" OR CommandLine="* ―l *" CommandLine="*\\\\*"

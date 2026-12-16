@@ -1,0 +1,128 @@
+indicator,type,fbi_document,fbi_context,our_note,date_published
+38.244.50[.]120,ip,FBI FLASH-20261113-001,ARTEX host and open directory (South Korea financial campaign) (adapted from the FBI),,2026-11-13
+144.172.64[.]60,ip,FBI FLASH-20261113-001,ConnectWise campaign; sign-ins and Graph API activity in customer environments (adapted from the FBI),,2026-11-13
+144.172.64[.]99,ip,FBI FLASH-20261113-001,ConnectWise campaign; sign-ins and Graph API activity in customer environments (adapted from the FBI),,2026-11-13
+144.172.64[.]128,ip,FBI FLASH-20261113-001,ConnectWise campaign; sign-ins and Graph API activity in customer environments (adapted from the FBI),,2026-11-13
+187.15.88[.]186,ip,FBI FLASH-20261113-001,"Graph API access via compromised apps (transient VPN IPs relevant October 15 to 16, 2026) (adapted from the FBI)","FBI marks as transient VPN, 15 to 16 October",2026-11-13
+187.15.90[.]217,ip,FBI FLASH-20261113-001,"Graph API access via compromised apps (transient VPN IPs relevant October 15 to 16, 2026) (adapted from the FBI)","FBI marks as transient VPN, 15 to 16 October",2026-11-13
+187.15.89[.]186,ip,FBI FLASH-20261113-001,"Graph API access via compromised apps (transient VPN IPs relevant October 15 to 16, 2026) (adapted from the FBI)","FBI marks as transient VPN, 15 to 16 October",2026-11-13
+101.53.80[.]20,ip,FBI FLASH-20261113-001,Proxy IP addresses (South Korea financial campaign) (adapted from the FBI),,2026-11-13
+205.214.59[.]31,ip,FBI FLASH-20261113-001,Proxy IP addresses (South Korea financial campaign) (adapted from the FBI),,2026-11-13
+124.155.252[.]63,ip,FBI FLASH-20261113-001,Proxy IP addresses (South Korea financial campaign) (adapted from the FBI),,2026-11-13
+154.201.79[.]246,ip,FBI FLASH-20261113-001,Proxy IP addresses (South Korea financial campaign) (adapted from the FBI),,2026-11-13
+23.248.249[.]90,ip,FBI FLASH-20261113-001,Proxy IP addresses (South Korea financial campaign) (adapted from the FBI),,2026-11-13
+23.158.220[.]98,ip,FBI FLASH-20261113-001,Proxy IP addresses (South Korea financial campaign) (adapted from the FBI),,2026-11-13
+103.248.148[.]84,ip,FBI FLASH-20261113-001,Proxy IP addresses (South Korea financial campaign) (adapted from the FBI),,2026-11-13
+203.160.133[.]172,ip,FBI FLASH-20261113-001,Proxy IP addresses (South Korea financial campaign) (adapted from the FBI),,2026-11-13
+209.209.85[.]38,ip,FBI FLASH-20261113-001,Proxy IP addresses (South Korea financial campaign) (adapted from the FBI),,2026-11-13
+199.19.95[.]66,ip,FBI FLASH-20261113-001,"WISP C2 nodes (Storm-3358 campaign; active as of November 6, 2026) (adapted from the FBI)",,2026-11-13
+199.19.95[.]67,ip,FBI FLASH-20261113-001,"WISP C2 nodes (Storm-3358 campaign; active as of November 6, 2026) (adapted from the FBI)",,2026-11-13
+199.19.95[.]68,ip,FBI FLASH-20261113-001,"WISP C2 nodes (Storm-3358 campaign; active as of November 6, 2026) (adapted from the FBI)",,2026-11-13
+91.92.240[.]238,ip,FBI FLASH-20261113-001,"ARTEX servers (Storm-3358 campaign; active as of November 6, 2026) (adapted from the FBI)",,2026-11-13
+85.11.168[.]45,ip,FBI FLASH-20261113-001,"ARTEX servers (Storm-3358 campaign; active as of November 6, 2026) (adapted from the FBI)",,2026-11-13
+178.16.54[.]129,ip,FBI FLASH-20261113-001,"ARTEX servers (Storm-3358 campaign; active as of November 6, 2026) (adapted from the FBI)",,2026-11-13
+31.77.229[.]35,ip,FBI FLASH-20261113-001,"ARTEX servers (Storm-3358 campaign; active as of November 6, 2026) (adapted from the FBI)",,2026-11-13
+85.11.167[.]52,ip,FBI FLASH-20261113-001,"C2 server (Storm-3358 campaign; active as of November 6, 2026) (adapted from the FBI)",,2026-11-13
+xcai[.]pro,domain,FBI FLASH-20261113-001,LLM API reseller (South Korea financial campaign) (adapted from the FBI),,2026-11-13
+103.158.45[.]246,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+185.152.181[.]15,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+193.86.97[.]83,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+220.134.98[.]202,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+80.78.226[.]43,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+109.120.37[.]30,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+185.160.21[.]61,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+193.86.97[.]86,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+220.174.100[.]46,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+81.177.186[.]247,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+109.237.233[.]52,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+185.19.2[.]152,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+193.86.97[.]89,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+220.83.251[.]183,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+84.245.108[.]83,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+112.120.34[.]17,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+185.25.249[.]207,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+194.1.227[.]97,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+23.227.197[.]229,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+87.229.96[.]242,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+121.143.99[.]191,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+185.52.173[.]122,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+197.248.143[.]246,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+23.227.198[.]206,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+87.255.201[.]8,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+122.117.135[.]202,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+185.67.78[.]178,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+202.126.93[.]163,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+31.31.226[.]238,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+89.203.148[.]103,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+122.45.170[.]63,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+185.74.60[.]80,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+211.21.221[.]71,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+34.156.218[.]56,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+89.28.166[.]14,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+128.0.182[.]166,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+185.90.164[.]218,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+211.73.189[.]137,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+45.161.237[.]184,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+91.103.248[.]111,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+146.70.100[.]98,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+185.90.164[.]4,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+211.73.189[.]140,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+45.172.90[.]130,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+91.205.93[.]210,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+149.255.35[.]138,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+185.93.93[.]158,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+211.75.35[.]49,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+45.5.45[.]97,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+91.234.162[.]115,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+151.237.57[.]129,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+187.103.56[.]47,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+212.158.152[.]157,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+45.71.45[.]246,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+91.92.103[.]116,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+167.250.91[.]129,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+187.15.92[.]155,ip,FBI PSA I-120526-PSA,,not in the November list; same 187.15 range as three FBI-annotated transient VPN addresses,2026-12-05
+212.158.152[.]61,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+46.167.234[.]222,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+93.183.128[.]31,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+172.82.66[.]119,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+187.15.95[.]47,ip,FBI PSA I-120526-PSA,,not in the November list; same 187.15 range as three FBI-annotated transient VPN addresses,2026-12-05
+212.49.22[.]46,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+46.175.172[.]34,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+146.70.143[.]155,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+176.121.7[.]75,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+188.120.212[.]214,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+212.81.208[.]106,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+46.23.55[.]118,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+89.40.206[.]70,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+176.226.140[.]53,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+188.130.130[.]111,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+213.184.245[.]27,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+46.23.55[.]171,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+178.77.217[.]52,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+176.62.228[.]82,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+188.75.131[.]212,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+213.191.117[.]153,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+46.33.102[.]18,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+181.188.202[.]22,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+176.62.229[.]206,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+188.75.152[.]58,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+213.81.174[.]19,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+49.238.57[.]250,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+193.228.206[.]214,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+177.129.204[.]54,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+189.1.185[.]123,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+216.183.125[.]200,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+59.126.49[.]238,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+193.86.97[.]133,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+177.52.118[.]155,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+190.47.106[.]10,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+216.183.125[.]201,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+60.249.180[.]219,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+220.132.193[.]35,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+178.72.246[.]229,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+191.187.225[.]252,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+220.117.140[.]186,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+66.165.246[.]73,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+220.133.207[.]128,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+80.250.56[.]25,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05
+80.253.237[.]154,ip,FBI PSA I-120526-PSA,,not in the November list,2026-12-05

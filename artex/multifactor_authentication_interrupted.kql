@@ -1,0 +1,8 @@
+// Multifactor Authentication Interrupted
+// SigmaHQ rule 5496ff55-42ec-4369-81cb-00f417029e25 by AlertIQ
+// Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/signin_logs/azure_mfa_interrupted.yml
+// License: Detection Rule License (DRL) 1.1
+// False positives noted upstream: Unknown
+// Adapted by Hyperfence: ResultType is compared as text ("50074, 500121"), because it is a string column in SigninLogs.
+SigninLogs
+| where (ResultType == "50074" and ResultDescription contains "Strong Auth required") or (ResultType == "500121" and ResultDescription contains "Authentication failed during strong authentication request")

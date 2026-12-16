@@ -1,0 +1,11 @@
+// User State Changed From Guest To Member
+// SigmaHQ rule 8dee7a0d-43fd-4b3c-8cd1-605e189d195e by MikeDuddington, '@dudders1'
+// Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/audit_logs/azure_guest_to_member.yml
+// License: Detection Rule License (DRL) 1.1
+// False positives noted upstream: If this was approved by System Administrator.
+// Adapted by Hyperfence: reads the UserType change (old value Guest, new value Member) from TargetResources modified properties instead of matching that text against OperationName.
+AuditLogs
+| where Category =~ "UserManagement" and OperationName =~ "Update user"
+| mv-expand Target = TargetResources
+| mv-expand Change = Target.modifiedProperties
+| where tostring(Change.displayName) == "UserType" and tostring(Change.oldValue) has "Guest" and tostring(Change.newValue) has "Member"

@@ -1,0 +1,9 @@
+```
+Use of Legacy Authentication Protocols
+SigmaHQ rule 60f6535a-760f-42a9-be3f-c9a0a025906e by Yochana Henderson, '@Yochana-H'
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/signin_logs/azure_legacy_authentication_protocols.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: User has been put in acception group so they can use legacy authentication
+Adapted by Hyperfence: the upstream condition Username="UPN" is removed (it compares the user name with the literal text UPN).
+```
+ActivityDetails="Sign-ins" ClientApp IN ("Other client", "IMAP", "POP3", "MAPI", "SMTP", "Exchange ActiveSync", "Exchange Web Services")

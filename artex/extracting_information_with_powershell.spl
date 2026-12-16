@@ -1,0 +1,8 @@
+```
+Extracting Information with PowerShell
+SigmaHQ rule bd5971a7-626d-46ab-8176-ed643f694f68 by frack113
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/windows/powershell/powershell_script/posh_ps_susp_extracting.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Unknown
+```
+ScriptBlockText="*ls*" ScriptBlockText="* -R*" ScriptBlockText="*select-string *" ScriptBlockText="*-Pattern *"

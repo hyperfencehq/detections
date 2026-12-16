@@ -1,0 +1,8 @@
+```
+HackTool - GoldenDMSA Execution
+SigmaHQ rule c41ec561-872d-469b-847c-1653ad19b45d by Swachchhanda Shrawan Poudel (Nextron Systems)
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/windows/process_creation/proc_creation_win_hktl_goldendmsa.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Unknown
+```
+Image="*\\GoldenDMSA.exe" OR (CommandLine IN ("*wordlist*", "*bruteforce*") CommandLine="* -s *" CommandLine="*S-1-5-21-*" CommandLine="* -d *" CommandLine="* -k *")

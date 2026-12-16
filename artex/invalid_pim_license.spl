@@ -1,0 +1,8 @@
+```
+Invalid PIM License
+SigmaHQ rule 58af08eb-f9e1-43c8-9805-3ad9b0482bd8 by Mark Morowczynski '@markmorow', Gloria Lee, '@gleeiamglo'
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/privileged_identity_management/azure_pim_invalid_license.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Investigate if licenses have expired.
+```
+riskEventType="invalidLicenseAlertIncident"

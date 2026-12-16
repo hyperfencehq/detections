@@ -1,0 +1,8 @@
+// Azure AD Only Single Factor Authentication Required
+// SigmaHQ rule 28eea407-28d7-4e42-b0be-575d5ba60b2c by MikeDuddington, '@dudders1'
+// Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/signin_logs/azure_ad_only_single_factor_auth_required.yml
+// License: Detection Rule License (DRL) 1.1
+// False positives noted upstream: If this was approved by System Administrator.
+// Adapted by Hyperfence: a successful sign-in is matched as ResultType "0" instead of Status "Success".
+SigninLogs
+| where ResultType == "0" and AuthenticationRequirement =~ "singleFactorAuthentication"

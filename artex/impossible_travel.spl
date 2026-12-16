@@ -1,0 +1,9 @@
+```
+Impossible Travel
+SigmaHQ rule b2572bf9-e20a-4594-b528-40bde666525a by Mark Morowczynski '@markmorow', Gloria Lee, '@gleeiamglo'
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/identity_protection/azure_identity_protection_impossible_travel.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Connecting to a VPN, performing activity and then dropping and performing additional activity.
+Adapted by Hyperfence: also matches riskEventType "mcasImpossibleTravel" as well as "impossibleTravel".
+```
+riskEventType IN ("impossibleTravel", "mcasImpossibleTravel")

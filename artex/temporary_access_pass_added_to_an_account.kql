@@ -1,0 +1,8 @@
+// Temporary Access Pass Added To An Account
+// SigmaHQ rule fa84aaf5-8142-43cd-9ec2-78cfebf878ce by Mark Morowczynski '@markmorow', Yochana Henderson, '@Yochana-H'
+// Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/audit_logs/azure_tap_added.yml
+// License: Detection Rule License (DRL) 1.1
+// False positives noted upstream: Administrator adding a legitimate temporary access pass
+// Adapted by Hyperfence: matches the temporary access pass text in ResultReason instead of Result.
+AuditLogs
+| where OperationName =~ "Admin registered security info" and ResultReason =~ "Admin registered temporary access pass method for user"

@@ -1,0 +1,8 @@
+```
+Azure Login Bypassing Conditional Access Policies
+SigmaHQ rule 13f2d3f5-6497-44a7-bf5f-dc13ffafe5dc by Josh Nickels, Marius Rothenbücher
+Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/m365/audit/microsoft365_bypass_conditional_access.yml
+License: Detection Rule License (DRL) 1.1
+False positives noted upstream: Unknown
+```
+Operation="UserLoggedIn" ApplicationId="9ba1a5c7-f17a-4de9-a1f1-6178c8d51223" ResultStatus="Success" RequestType="Cmsi:Cmsi" NOT ObjectId="0000000a-0000-0000-c000-000000000000"

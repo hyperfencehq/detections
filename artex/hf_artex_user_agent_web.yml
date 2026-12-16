@@ -1,0 +1,23 @@
+title: ARTEX Default User Agent In Web Server Logs
+id: b270f9ac-a421-435d-8ee0-0b3ded416bbe
+status: test
+description: Detects the default user agents of the ARTEX agentic offensive framework named by the FBI (artex-auth-pentest) and Microsoft (artex-enrich, norma). Attackers change user agents, so a match is a reason to gather context and no match tells you nothing.
+references:
+    - https://www.ic3.gov/PSA/2026/PSA261205
+    - https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+author: Hyperfence
+date: 2026-12-13
+modified: 2026-12-13
+tags:
+    - detection.emerging-threats
+logsource:
+    category: webserver
+detection:
+    # Trimmed and case-insensitive: leading or trailing spaces around the value still match (fix1, 13 Dec 2026).
+    selection:
+        cs-user-agent|re|i: '^\s*(artex-auth-pentest\s*$|artex-auth-pentest/|artex-enrich/|norma/)'
+    condition: selection
+falsepositives:
+    - Authorized testing that uses ARTEX with its default user agents
+level: medium
+license: DRL-1.1

@@ -1,0 +1,9 @@
+// Login to Disabled Account
+// SigmaHQ rule 908655e0-25cf-4ae1-b775-1c8ce9cf43d8 by AlertIQ
+// Source: https://github.com/SigmaHQ/sigma/blob/9688134317a26242bf6e3a1a047e2a4451fcd648/rules/cloud/azure/signin_logs/azure_login_to_disabled_account.yml
+// License: Detection Rule License (DRL) 1.1
+// False positives noted upstream: Unknown
+// Adapted by Hyperfence: ResultType is compared as text ("50057"), because it is a string column in SigninLogs; the upstream condition on the ResultDescription text is removed, so the rule matches on ResultType alone.
+// Overlap: this query is the same as account_disabled_or_blocked_for_sign_in_attempts.kql (both match ResultType 50057). Enable one of the two, or each match alerts twice.
+SigninLogs
+| where ResultType == "50057"

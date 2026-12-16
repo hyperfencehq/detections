@@ -1,0 +1,7 @@
+// ARTEX Default User Agent In Entra ID Sign-Ins
+// Hyperfence rule 754bf747-4dcc-48f0-8d23-cbbd381458a5 by Hyperfence
+// Source: https://hyperfence.com/downloads/artex-detections/hf_artex_user_agent_signin.yml
+// License: Detection Rule License (DRL) 1.1
+// False positives: authorized testing that uses ARTEX with its default user agents. Attackers change user agents: no match tells you nothing.
+SigninLogs
+| where UserAgent matches regex "(?i)^\\s*(artex-auth-pentest\\s*$|artex-auth-pentest/|artex-enrich/|norma/)"
