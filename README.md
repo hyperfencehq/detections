@@ -21,3 +21,13 @@ Detection Rule License (DRL) 1.1. Rules taken from [SigmaHQ](https://github.com/
 ## Problems or improvements
 
 Open an issue with the rule name, your log source and what you saw. False positive reports are welcome.
+
+## How the rules are tested
+
+Every change runs [the tests](.github/workflows/tests.yml) on GitHub's machines:
+
+1. Every rule parses as Sigma and passes the SigmaHQ checks.
+2. Every Hyperfence rule and hunt has synthetic test events: a suspicious case that must alert and a normal case that must not. The Sigma logic runs over them in SQLite, the approach Zircolite uses.
+3. Every KQL query is checked against Microsoft's documented table schemas for columns, types and known values.
+
+The tests also run weekly, so a change in the tools is caught even when the rules do not change.

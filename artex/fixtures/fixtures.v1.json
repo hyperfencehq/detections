@@ -1,7 +1,7 @@
 {
   "_what": "Synthetic fixture pairs for the ARTEX detections and hunts (SYNTHESIS.v2 section 4.2). Every event is invented. A suspicious case must alert, a normal case must not.",
   "N1 Password Spray Activity (SigmaHQ 28ecba0a)": {
-    "rule": "detections/artex/upstream_password_spray.yml",
+    "rule": "artex/upstream_password_spray.yml",
     "suspicious": {
       "one passwordSpray risk record": [
         {
@@ -32,7 +32,7 @@
     }
   },
   "N2 web": {
-    "rule": "detections/artex/hyperfence/hf_artex_user_agent_web.yml",
+    "rule": "artex/hf_artex_user_agent_web.yml",
     "suspicious": {
       "artex-enrich/1.2": [
         {
@@ -123,7 +123,7 @@
     }
   },
   "N2 sign-in": {
-    "rule": "detections/artex/hyperfence/hf_artex_user_agent_signin.yml",
+    "rule": "artex/hf_artex_user_agent_signin.yml",
     "suspicious": {
       "artex-enrich/1.2": [
         {
@@ -196,7 +196,7 @@
     }
   },
   "N3 many accounts failing": {
-    "rule": "detections/artex/hyperfence/hf_artex_many_accounts_failing.yml",
+    "rule": "artex/hf_artex_many_accounts_failing.yml",
     "suspicious": {
       "12 accounts, one IP, one app, 6 minutes": [
         {
@@ -1234,7 +1234,7 @@
   },
   "Hunt 1 connections to FBI published addresses": {
     "hunt": "indicators",
-    "csv": "public/downloads/artex-detections/fbi_artex_indicators.csv",
+    "csv": "artex/fbi_artex_indicators.csv",
     "suspicious": {
       "outbound to a FLASH address": [
         {
@@ -1299,7 +1299,7 @@
     }
   },
   "Hunt 5 new credential or owner, then a role grant within the hour": {
-    "rule": "detections/artex/hunts/hunt_app_credential_owner_role.yml",
+    "rule": "artex/hunts/hunt_app_credential_owner_role.yml",
     "suspicious": {
       "credential added, role granted 20 minutes later": [
         {

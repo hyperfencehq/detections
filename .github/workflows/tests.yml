@@ -1,0 +1,27 @@
+name: tests
+# Every change: rules must parse as Sigma, every synthetic test case must behave (suspicious alerts, normal does not),
+# and every KQL query must fit Microsoft's documented table schemas. Runs on GitHub's machines, free for public repos.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 11 * * 1"   # weekly, so a change in the tools is caught even when the rules do not change
+permissions:
+  contents: read
+jobs:
+  sigma:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install open-source Sigma tooling (pinned)
+        run: pip install "sigma-cli==4.2.0" "pySigma-backend-sqlite==2.3.0" "pySigma-validators-sigmahq==0.30.0" && pip freeze | grep -i sigma
+      - name: Rules parse and pass the SigmaHQ checks
+        run: sigma check artex/*.yml artex/hunts/*.yml
+      - name: Synthetic test events (suspicious must alert, normal must not)
+        run: python tests/run_sigma_fixtures.py .
+      - name: KQL fits Microsoft's documented table schemas
+        run: python tests/kqlcheck.py tests/kql-schemas.json artex/*.kql
