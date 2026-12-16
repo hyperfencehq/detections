@@ -7,7 +7,7 @@ splunk: Splunk Enterprise in a container. Each case's events go in through HTTP 
         case; the published SPL runs restricted to that host, and results are counted.
 A suspicious case must return at least one row; a normal case must return none. Writes tests/results/<engine>.json.
 Usage: run_engines.py kusto|splunk <repo root>      (exit 1 on any failure)"""
-import base64, json, os, re, ssl, sys, time, urllib.parse, urllib.request
+import base64, json, os, re, ssl, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime
 from pathlib import Path
 
@@ -17,10 +17,19 @@ emap = json.loads((root / "tests/engine_map.json").read_text())
 CTX = ssl._create_unverified_context()  # the test container's own self-signed certificate, on localhost only
 
 
-def http(url, data=None, headers=None, method=None):
-    req = urllib.request.Request(url, data=data, headers=headers or {}, method=method)
-    with urllib.request.urlopen(req, timeout=120, context=CTX) as r:
-        return r.read().decode()
+def http(url, data=None, headers=None, method=None, tries=5):
+    """One request; the engine's own error text is kept, and a dropped connection is retried."""
+    for i in range(tries):
+        req = urllib.request.Request(url, data=data, headers=headers or {}, method=method)
+        try:
+            with urllib.request.urlopen(req, timeout=120, context=CTX) as r:
+                return r.read().decode()
+        except urllib.error.HTTPError as e:
+            raise RuntimeError(f"HTTP {e.code}: {e.read().decode(errors='replace')[:400]}") from None
+        except (urllib.error.URLError, ConnectionError, ssl.SSLError):
+            if i == tries - 1:
+                raise
+            time.sleep(5)
 
 
 def body(path):
@@ -100,8 +109,11 @@ def wait_ready():
         try:
             if engine == "kusto":
                 kq(".show version", mgmt=True)
-            else:
-                http(f"{S}/services/server/info?output_mode=json", None, AUTH)
+            else:  # both the search side and the event collector must answer, twice in a row (Splunk restarts once while it sets up)
+                for _ in range(2):
+                    http(f"{S}/services/server/info?output_mode=json", None, AUTH, tries=1)
+                    http(f"{HEC}/services/collector/health", None, None, tries=1)
+                    time.sleep(10)
             return
         except Exception:  # noqa: BLE001
             time.sleep(5)
@@ -124,7 +136,7 @@ for name, spec in emap.items():
                 got = (kusto_case if engine == "kusto" else splunk_case)(s, events, n)
                 ok = (got > 0) == want
             except Exception as err:  # noqa: BLE001
-                got, ok = f"error: {str(err)[:200]}", False
+                got, ok = f"error: {str(err)[:400]}", False
             fails += not ok
             res.append({"item": name, "query": s["file"], "kind": kind, "case": case, "rows": got, "pass": ok})
             print(f"{'PASS' if ok else 'FAIL'} {engine} {s['file']} | {kind}: {case} -> {got}")

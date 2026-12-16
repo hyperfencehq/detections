@@ -63,6 +63,9 @@ jobs:
           docker run -d --name splunk -p 8000:8000 -p 8088:8088 -p 8089:8089 \
             -e SPLUNK_START_ARGS=--accept-license -e SPLUNK_GENERAL_TERMS=--accept-sgt-current-at-splunk-com \
             -e SPLUNK_PASSWORD -e SPLUNK_HEC_TOKEN splunk/splunk:latest
+      - name: Wait until Splunk reports healthy (it restarts once during setup)
+        run: |
+          for i in $(seq 1 90); do s=$(docker inspect -f '{{.State.Health.Status}}' splunk 2>/dev/null); echo "$i $s"; [ "$s" = healthy ] && exit 0; sleep 10; done; exit 1
       - name: Published SPL in Splunk
         run: python tests/run_engines.py splunk .
       - if: failure()
